@@ -4,8 +4,6 @@ Whether you're building your first web service or your hundredth microservice, t
 
 A single handler that accepts a URL, generates a random string, stores both in a database, and returns the short code. This works for demos, but what happens when that prototype becomes production-critical? When you need robust error handling, input validation, and graceful failure modes?
 
-That gap between "works on my machine" and "scales in production" is where our journey begins.
-
 Together, we'll build a URL shortening service using Go and PocketBase, transforming a monolithic handler into a clean, layered architecture. I'll show you how to structure Go services using clean architecture principles, implement structured error handling, design stable API contracts, and build resilient external integrations. By the end, you'll have both a complete service and a blueprint for your next maintainable Go application.
 
 ---
@@ -78,7 +76,7 @@ func (h *URLHandler) CreateShortURL(c *gin.Context) {
 }
 ```
 
-This is a night-and-day difference. Our new handler is lean, focused, and incredibly simple. Its only responsibilities are to decode the request, call the service, and encode the response. It contains no business logic, no validation, and no database calls.
+Our new handler is lean, focused, and incredibly simple. Its only responsibilities are to decode the request, call the service, and encode the response. It contains no business logic, no validation, and no database calls.
 
 **The benefits are immediate:**
 
